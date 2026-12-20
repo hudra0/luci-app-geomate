@@ -1037,6 +1037,15 @@ return view.extend({
             return renderMode.apply(this, arguments);
         };
 
+        // **Keep on Firmware Upgrade Option**
+        // Only for a backend that reads it. Same default as the backend: a checked box leaves a
+        // missing option unwritten (Flag removes its default), a cleared one writes '0'
+        if (hasCapability('preserve_files')) {
+            o = s.option(form.Flag, 'preserve_files', _('Keep on Firmware Upgrade'),
+                _('Keeps Geomate, its IP lists and geo data when the firmware is upgraded with "Keep settings".'));
+            o.default = '1';
+        }
+
         // **Geo Filters Section**
         // Main section for configuring individual geographic filters. The table shows only the
         // options that fit the page; the others are edited in the dialog of a filter
